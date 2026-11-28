@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Adil Express</title>
+<script>/* /master without a trailing slash makes the browser load the page's files from "/" (the Client) instead of "/master/" — go to the slashed URL so the Master loads its own files. */ if (location.pathname === '/master') location.replace('/master/');</script>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ LOCK SCREEN (PIN / fingerprint) ============ -->
+<section id="lock-screen" hidden>
+  <div class="lock-box">
+    <img src="logo.svg" class="brand-logo" alt="Adil Express logo">
+    <h1>ADIL EXPRESS</h1>
+    <p class="lock-sub">FUTURE BUS &amp; CARGO BUSINESS</p>
+    <p class="lock-sub" id="lock-title">Enter your PIN to open the app</p>
+
+    <div id="pin-setup" hidden>
+      <p class="hint">Set a 4-digit PIN. You will need it every time you open the app.</p>
+      <label class="fld-label" for="pin-new">New PIN (4 digits)</label>
+      <input id="pin-new" class="pin-input" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••">
+      <label class="fld-label" for="pin-confirm">Confirm PIN</label>
+      <input id="pin-confirm" class="pin-input" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••">
+      <p class="hint">Fingerprint / face is added in your phone's Settings. The same finger or face you added on the phone will unlock this app.</p>
+      <button class="btn primary big" id="pin-setup-btn">Set PIN</button>
+    </div>
+
+    <div id="pin-login">
+      <input id="pin-entry" class="pin-input" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••" aria-label="Enter PIN">
+      <p class="pin-error" id="pin-error" hidden></p>
+      <p class="pin-locked" id="pin-locked" hidden></p>
+      <button class="btn primary big" id="pin-unlock-btn">Unlock</button>
+      <button class="btn bio big" id="bio-btn" hidden>
+        Open with Fingerprint / Face
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REGISTRATION (monthly key) ============ -->
+<section id="reg-screen" hidden>
+  <div class="lock-box">
+    <img src="logo.svg" class="brand-logo" alt="Adil Express logo">
+    <h1>ADIL EXPRESS</h1>
+    <p class="lock-sub">Monthly registration</p>
+    <p class="hint">Version 2.0.9 &middot; Counter e-ticketing</p>
+    <p class="hint">This app works one month at a time. Send your Phone ID to the owner to get your key.</p>
+    <p class="hint reg-expired" id="reg-expired-line" hidden></p>
+    <label class="fld-label">Your Phone ID</label>
+    <p class="reg-id" id="reg-phone-id"></p>
+    <button class="btn big" id="reg-copy-id-btn">Copy Phone ID</button>
+    <p class="hint" id="reg-id-note" hidden></p>
+    <label class="fld-label" for="reg-key">Registration key</label>
+    <input id="reg-key" class="pin-input" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX">
+    <p class="pin-error" id="reg-error" hidden></p>
+    <button class="btn primary big" id="reg-activate-btn">Activate</button>
+    <p class="hint">Nayi key ke liye rabta karein: INTECH SOLUTIONS &middot; <a href="tel:03331975504">03331975504</a> &middot; <a href="https://wa.me/923331975504">WhatsApp</a></p>
+    <p class="hint">Your bookings stay saved on this phone even after the month ends. A new key unlocks them again.</p>
+  </div>
+</section>
+
+<!-- ============ WEB LOGIN (adda User ID + Password — web version only) ============ -->
+<section id="web-login-screen" hidden>
+  <div class="lock-box">
+    <img src="logo.svg" class="brand-logo" alt="Adil Express logo">
+    <h1>ADIL EXPRESS</h1>
+    <p class="lock-sub">Terminal Login</p>
+    <p class="hint">Version 2.0.9 &middot; Counter e-ticketing</p>
+    <p class="hint">Enter your User ID and Password. You get these from the Master.</p>
+    <label class="fld-label" for="wl-user">User ID</label>
+    <input id="wl-user" class="field" type="text" autocomplete="off" autocapitalize="off" placeholder="e.g. taj-main">
+    <label class="fld-label" for="wl-pass">Password</label>
+    <input id="wl-pass" class="pin-input" type="password" autocomplete="off" placeholder="••••••••">
+    <p class="pin-error" id="wl-error" hidden></p>
+    <button class="btn primary big" id="wl-login-btn">Login</button>
+    <p class="hint">Forgot your User ID / Password? Contact the Master: 0321-5858582</p>
+  </div>
+</section>
+
+<!-- ============ ADMIN LOGIN (Master — web version only) ============ -->
+<section id="admin-login-screen" hidden>
+  <div class="lock-box">
+    <img src="logo.svg" class="brand-logo" alt="Adil Express logo">
+    <h1>ADIL EXPRESS</h1>
+    <p class="lock-sub" id="adm-title">Admin Login</p>
+    <p class="hint">Version 2.0.9 &middot; Master &mdash; Admin access</p>
+    <p class="hint" id="adm-hint">Enter your Admin User ID and Password.</p>
+    <label class="fld-label" for="adm-user">Admin User ID</label>
+    <input id="adm-user" class="field" type="text" autocomplete="off" autocapitalize="off" placeholder="e.g. admin">
+    <label class="fld-label" for="adm-pass">Password</label>
+    <input id="adm-pass" class="pin-input" type="password" autocomplete="off" placeholder="••••••••">
+    <div id="adm-pass2-row">
+      <label class="fld-label" for="adm-pass2">Confirm password</label>
+      <input id="adm-pass2" class="pin-input" type="password" autocomplete="off" placeholder="••••••••">
+    </div>
+    <div id="adm-oldpin-row" hidden>
+      <label class="fld-label" for="adm-old-pin">Current app PIN (4 digits)</label>
+      <input id="adm-old-pin" class="pin-input" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••">
+      <p class="hint">This browser had a Master PIN — the saved record opens with that PIN, then moves to your Admin Password.</p>
+    </div>
+    <p class="pin-error" id="adm-error" hidden></p>
+    <p class="pin-error" id="adm-locked" hidden></p>
+    <button class="btn primary big" id="adm-login-btn">Login</button>
+    <p class="hint">Admin login is for the Master only. Addas log in from the Client.</p>
+  </div>
+</section>
+
+<!-- ============ APP ============ -->
+<div id="app" hidden>
+<header class="app-header">
+  <div class="header-inner">
+    <img src="logo.svg" class="app-logo" alt="Adil Express logo">
+    <div class="header-titles">
+      <h1>ADIL EXPRESS</h1>
+      <p class="subtitle">FUTURE BUS &amp; CARGO BUSINESS</p>
+      <p class="mode-badge" id="mode-badge" hidden></p>
+    </div>
+    <button class="icon-btn" id="lock-btn" aria-label="Lock app">&#128274;</button>
+  </div>
+</header>
+
+<!-- ===== HOME / NEW BOOKING ===== -->
+<main id="home-screen">
+  <p class="greeting" id="home-date-line"></p>
+  <p class="key-line" id="key-line"></p>
+
+  <section class="card">
+    <h2>New Booking</h2>
+    <label class="fld-label" for="f-terminal">Terminal</label>
+    <select id="f-terminal" class="field">
+      <option>Taj Complex (Main)</option>
+      <option>Sohrab Goth</option>
+    </select>
+    <label class="fld-label" for="f-route">Route</label>
+    <select id="f-route" class="field">
+      <option>Karachi To Rawalpindi</option>
+      <option>Rawalpindi To Karachi</option>
+    </select>
+    <label class="fld-label" for="f-stop">Select Stop</label>
+    <select id="f-stop" class="field"></select>
+    <div class="row2">
+      <div>
+        <label class="fld-label" for="f-date">Date</label>
+        <input id="f-date" class="field" type="date">
+      </div>
+      <div>
+        <label class="fld-label" for="f-seats-left">Seats Left</label>
+        <input id="f-seats-left" class="field" type="text" value="-" readonly>
+      </div>
+    </div>
+    <p class="hint" id="fare-note" hidden></p>
+  </section>
+
+  <section class="card">
+    <h2>Schedule &mdash; Karachi To Rawalpindi</h2>
+    <div id="schedule-list"></div>
+  </section>
+
+  <button class="btn primary big full" id="home-continue-btn">Continue to Seat Map &rarr;</button>
+  <button class="btn big full" id="home-raste-btn" hidden>Raste se Sawaari &middot; Roadside Pickup</button>
+  <p class="note">Executive Class &middot; Fares depend on bus type and destination</p>
+  <p class="note">Local counter app &mdash; not connected to any live system. Seats and fares are stored on this phone.</p>
+  <p class="footer-note">Made by INTECH SOLUTIONS &middot; 03331975504</p>
+</main>
+
+<!-- ===== SEAT MAP ===== -->
+<section id="seat-screen" hidden>
+  <button class="back-btn" id="seat-back-btn">&larr; Back</button>
+  <div class="card">
+    <h2 id="seat-title">Luxury 49 &mdash; 49 seats</h2>
+    <div class="meta" id="seat-meta"></div>
+    <div class="counts">
+      <div class="c"><b id="seat-issued">0</b>Seats Issued</div>
+      <div class="c"><b id="seat-reserved">0</b>Reserved</div>
+      <div class="c"><b id="seat-left">0</b>Left</div>
+    </div>
+    <div class="fareline"><span>Fare &middot; Executive Class</span><b id="seat-fare">Rs 0</b></div>
+    <div class="legend">
+      <span><i class="sw avail"></i>Available</span>
+      <span><i class="sw issued"></i>Issued</span>
+      <span><i class="sw reserved"></i>Reserved</span>
+      <span><i class="sw selected"></i>Selected</span>
+    </div>
+    <div class="legend-label">Booked seats by adda:</div>
+    <div class="legend" id="adda-legend"></div>
+  </div>
+  <div class="card">
+    <div class="driver">&#128663; &nbsp;Driver</div>
+    <div class="bus" id="seat-bus"></div>
+    <div class="seat-info" id="seat-info" hidden></div>
+  </div>
+  <button class="btn primary big full" id="seat-continue-btn">Select a seat to continue</button>
+  <p class="note" id="seat-lock-note">Seat lock: tap a booked seat to see who booked it. You cannot change another adda's seat.</p>
+</section>
+
+<!-- ===== PASSENGER DETAILS ===== -->
+<section id="pax-screen" hidden>
+  <button class="back-btn" id="pax-back-btn">&larr; Back to seat map</button>
+  <div class="card">
+    <h2 id="pax-title"></h2>
+    <div class="meta" id="pax-meta"></div>
+    <span class="chip" id="pax-seat-chip"></span>
+    <div class="meta" id="pax-bus-line" style="margin-top:8px"></div>
+  </div>
+
+  <div class="card">
+    <label class="fld-label" for="p-phone">Phone Number</label>
+    <input id="p-phone" class="field" type="tel" placeholder="0300-0000000" autocomplete="off">
+    <label class="fld-label" for="p-name">Full Name</label>
+    <input id="p-name" class="field" type="text" placeholder="Passenger name" autocomplete="off">
+    <label class="fld-label" for="p-cnic" id="p-cnic-label">CNIC</label>
+    <input id="p-cnic" class="field" type="text" placeholder="00000-0000000-0" autocomplete="off">
+    <label class="fld-label" for="p-remarks">Remarks</label>
+    <input id="p-remarks" class="field" type="text" placeholder="Optional remarks" autocomplete="off">
+    <div class="checks">
+      <label><input type="checkbox" id="p-discount-chk"> Add Discount</label>
+      <label><input type="checkbox" id="p-passport-chk"> Is Passport</label>
+      <label><input type="checkbox" id="p-partial-chk"> Partial Payment</label>
+    </div>
+    <div id="p-discount-row" hidden>
+      <label class="fld-label" for="p-discount-type">Discount Type</label>
+      <select id="p-discount-type" class="field">
+        <option value="">Choose...</option>
+        <option value="Normal">Normal</option>
+      </select>
+      <label class="fld-label" for="p-discount-amt">Discount (Rs)</label>
+      <input id="p-discount-amt" class="field" type="number" inputmode="numeric" min="0" step="1" value="0">
+    </div>
+    <div id="p-partial-row" hidden>
+      <label class="fld-label" for="p-partial-amt">Partial Payment (Rs)</label>
+      <input id="p-partial-amt" class="field" type="number" inputmode="numeric" min="0" step="1" value="0">
+    </div>
+    <label class="fld-label" for="p-addfare">Add. Fare (Luggage) (Rs)</label>
+    <input id="p-addfare" class="field" type="number" inputmode="numeric" min="0" step="1" value="0">
+    <div class="checks">
+      <label><input type="checkbox" id="p-qr-chk"> QR Payment</label>
+    </div>
+    <label class="fld-label" for="p-tid">TID</label>
+    <input id="p-tid" class="field" type="text" placeholder="TID (after QR payment)" autocomplete="off" disabled>
+  </div>
+
+  <div class="card">
+    <div class="money">
+      <div class="line"><span>Discount</span><span id="p-disc-line">Rs 0.0</span></div>
+      <div class="line"><span>Total</span><span id="p-total-line">Rs 0.0</span></div>
+      <div class="line"><span>Add. Fare (Luggage)</span><span id="p-addfare-line">Rs 0</span></div>
+      <div class="line total"><span>Net Total</span><span id="p-net-line">Rs 0.0</span></div>
+    </div>
+    <p class="hint" id="p-partial-line" hidden></p>
+  </div>
+
+  <div class="btns">
+    <button class="btn-book" id="p-book-btn">Book &amp; Print</button>
+    <button class="btn-save" id="p-save-btn">Save / Reserve</button>
+  </div>
+  <p class="note">Counter sale &middot; Cash by default</p>
+</section>
+
+<!-- ===== E-TICKET ===== -->
+<section id="ticket-screen" hidden>
+  <button class="back-btn" id="ticket-back-btn">&larr; Back to bookings</button>
+  <div id="ticket-body"></div>
+  <button class="btn primary big full" id="ticket-print-btn">Print Ticket</button>
+  <button class="btn big full" id="ticket-share-btn">Share Ticket</button>
+  <button class="btn big full" id="ticket-new-btn">New Booking</button>
+</section>
+
+<!-- ===== MY BOOKINGS ===== -->
+<section id="bookings-screen" hidden>
+  <h2>My Bookings</h2>
+  <p class="hint">Saved on this phone only &mdash; newest first.</p>
+  <ul class="record-list" id="bookings-list"></ul>
+  <p class="empty" id="bookings-empty" hidden>No bookings yet.</p>
+</section>
+
+<!-- ===== FETCH BOOKING ===== -->
+<section id="fetch-screen" hidden>
+  <h2>Fetch Booking</h2>
+  <p class="hint">Enter booking reference (e.g. AX...) or mobile number.</p>
+  <label class="fld-label" for="fetch-input">Booking reference / mobile number</label>
+  <input id="fetch-input" class="field" type="text" placeholder="AX... / 0300-..." autocomplete="off">
+  <div class="form-actions">
+    <button class="btn primary big" id="fetch-btn">Search</button>
+  </div>
+  <ul class="record-list" id="fetch-results"></ul>
+  <p class="empty" id="fetch-empty" hidden>No booking found.</p>
+</section>
+
+<!-- ===== KIRAYA CHANGE (ADMIN) ===== -->
+<section id="fare-screen" hidden>
+  <button class="back-btn" id="fare-back-btn">&larr; Back to menu</button>
+  <div class="card">
+    <h2>Change Fare</h2>
+    <div class="meta">Fare depends on bus type and destination &middot; Executive Class</div>
+    <label class="fld-label" for="fc-bus">Bus Type</label>
+    <select id="fc-bus" class="field">
+      <option>Luxury 49</option>
+      <option>Sleeper</option>
+      <option>Business Class Sleeper</option>
+    </select>
+    <label class="fld-label" for="fc-stop">Stop / Destination</label>
+    <select id="fc-stop" class="field"></select>
+    <label class="fld-label" for="fc-current">Current Fare</label>
+    <input id="fc-current" class="field readonly" type="text" value="" readonly>
+    <label class="fld-label" for="fc-new">New Fare (Rs)</label>
+    <input id="fc-new" class="field newfare" type="number" inputmode="numeric" min="0" step="1">
+  </div>
+  <button class="btn green big full" id="fc-save-btn">Save New Fare</button>
+  <button class="btn big full" id="fc-cancel-btn">Cancel</button>
+  <p class="note">New fare applies to future bookings only</p>
+  <div class="card">
+    <h2>Current Fares</h2>
+    <table class="fare-table">
+      <thead><tr><th>Bus Type</th><th>Stop</th><th>Fare</th></tr></thead>
+      <tbody id="fc-table-body"></tbody>
+    </table>
+    <p class="hint">Fares marked (provisional) were not verified in the counter &mdash; confirm them at the counter before relying on them.</p>
+  </div>
+</section>
+
+<!-- ===== MASTER DASHBOARD ===== -->
+<section id="dashboard-screen" hidden>
+  <h2>Master Dashboard</h2>
+  <p class="meta" id="dash-date-line"></p>
+  <div class="card">
+    <div class="dash-total-label">Total Income — Today</div>
+    <div class="dash-total" id="dash-total">Rs 0</div>
+    <p class="meta" id="dash-total-sub"></p>
+    <div class="counts">
+      <div class="c"><b id="dash-issued">0</b>Seats Issued</div>
+      <div class="c"><b id="dash-reserved">0</b>Reserved</div>
+      <div class="c"><b id="dash-res-amt">Rs 0</b>Reserved Amt</div>
+    </div>
+    <div class="counts">
+      <div class="c"><b id="dash-cargo">Rs 0</b>Cargo Today</div>
+      <div class="c"><b id="dash-raste">Rs 0</b>Raste se</div>
+      <div class="c"><b id="dash-sms">0</b>SMS Queued</div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Income Per Bus — Today</h2>
+    <div id="dash-perbus"></div>
+  </div>
+  <div class="card">
+    <h2>Per-Adda Breakdown — Today</h2>
+    <div id="dash-peradda"></div>
+  </div>
+  <p class="note">Only the owner sees all terminals' hisab &middot; 0321-5858582</p>
+</section>
+
+<!-- ===== ADDAS (MASTER) ===== -->
+<section id="addas-screen" hidden>
+  <button class="back-btn" id="addas-back-btn">&larr; Back</button>
+  <h2>Adda Management</h2>
+  <p class="hint">Add / remove addas yourself. Each adda has its own login ID, booking number series and ticket address.</p>
+  <div id="addas-list"></div>
+  <div class="card">
+    <h2 id="adda-form-title">Add New Adda</h2>
+    <p class="hint">Enter the complete details yourself.</p>
+    <label class="fld-label" for="ad-name">Adda Name</label>
+    <input id="ad-name" class="field" type="text" placeholder="e.g. Multan Terminal" autocomplete="off">
+    <label class="fld-label" for="ad-city">City / Area</label>
+    <input id="ad-city" class="field" type="text" placeholder="e.g. Multan" autocomplete="off">
+    <label class="fld-label" for="ad-address">Address</label>
+    <input id="ad-address" class="field" type="text" placeholder="e.g. Vehari Road, Multan" autocomplete="off">
+    <div class="row2">
+      <div>
+        <label class="fld-label" for="ad-phone">Phone</label>
+        <input id="ad-phone" class="field" type="tel" placeholder="03xx-xxxxxxx" autocomplete="off">
+      </div>
+      <div>
+        <label class="fld-label" for="ad-series">Booking No. Series</label>
+        <input id="ad-series" class="field" type="text" placeholder="AX-ML" autocomplete="off">
+      </div>
+    </div>
+    <label class="fld-label" for="ad-login">Login ID</label>
+    <input id="ad-login" class="field" type="text" placeholder="e.g. multan" autocomplete="off">
+    <label class="fld-label" for="ad-pass">Web Login Password</label>
+    <input id="ad-pass" class="field" type="password" placeholder="Adda ka web password" autocomplete="off">
+    <p class="hint">Web login ke liye har adda ka password zaroori hai. Naye adda ke liye password likhein; purane adda ka password badalne ke liye naya likhein, khali chhoda to purana rahega.</p>
+    <p class="form-error" id="adda-error" hidden></p>
+    <button class="btn green big full" id="adda-save-btn">+ Add This Adda</button>
+    <button class="btn big full" id="adda-cancel-btn" hidden>Cancel Edit</button>
+  </div>
+  <p class="note">Only the owner can add or remove addas &middot; 0321-5858582</p>
+</section>
+
+<!-- ===== LOYALTY (MASTER) ===== -->
+<section id="loyalty-screen" hidden>
+  <button class="back-btn" id="loyalty-back-btn">&larr; Back</button>
+  <h2>Passenger Loyalty</h2>
+  <p class="hint">Every trip, from every adda, in one record. Search by phone or CNIC.</p>
+  <div class="card">
+    <label class="fld-label" for="loy-search">Phone / CNIC</label>
+    <input id="loy-search" class="field" type="text" placeholder="0300-1234567" autocomplete="off">
+    <button class="btn primary big full" id="loy-search-btn">Search</button>
+  </div>
+  <div id="loy-result"></div>
+  <p class="note">Record stays in Master, whichever adda he books from &middot; 0321-5858582</p>
+</section>
+
+<!-- ===== REPORTS (MASTER) ===== -->
+<section id="reports-screen" hidden>
+  <button class="back-btn" id="reports-back-btn">&larr; Back</button>
+  <h2>Reports</h2>
+  <p class="hint">Daily / Monthly &middot; Route, bus and adda earnings. Master only.</p>
+  <div class="card">
+    <div class="seg" id="rep-seg">
+      <button class="seg-btn active" data-rep="daily">Daily</button>
+      <button class="seg-btn" data-rep="monthly">Monthly</button>
+    </div>
+    <label class="fld-label" for="rep-date">Date</label>
+    <input id="rep-date" class="field" type="date">
+    <div id="rep-body"></div>
+  </div>
+  <div class="card">
+    <h2>Bus Expense (Diesel / Toll)</h2>
+    <label class="fld-label" for="exp-date">Date</label>
+    <input id="exp-date" class="field" type="date">
+    <label class="fld-label" for="exp-bus">Departure</label>
+    <select id="exp-bus" class="field"></select>
+    <label class="fld-label" for="exp-label">Expense</label>
+    <input id="exp-label" class="field" type="text" placeholder="Diesel + toll" autocomplete="off">
+    <label class="fld-label" for="exp-amount">Amount (Rs)</label>
+    <input id="exp-amount" class="field" type="number" inputmode="numeric" min="0" step="1" value="0">
+    <button class="btn primary big full" id="exp-save-btn">Save Expense</button>
+    <div id="exp-list"></div>
+  </div>
+  <p class="note">Reports are Master only — no adda can see another adda's hisab &middot; 0321-5858582</p>
+</section>
+
+<!-- ===== CARGO (BOTH) ===== -->
+<section id="cargo-screen" hidden>
+  <button class="back-btn" id="cargo-back-btn">&larr; Back</button>
+  <h2>Cargo Booking</h2>
+  <p class="hint">Cargo is a separate section — never mixed with passenger booking.</p>
+  <div class="card">
+    <h2>New Cargo Booking</h2>
+    <label class="fld-label" for="cg-sender">Sender Name</label>
+    <input id="cg-sender" class="field" type="text" placeholder="Sender name" autocomplete="off">
+    <label class="fld-label" for="cg-sender-phone">Sender Phone</label>
+    <input id="cg-sender-phone" class="field" type="tel" placeholder="0300-0000000" autocomplete="off">
+    <label class="fld-label" for="cg-receiver">Receiver Name</label>
+    <input id="cg-receiver" class="field" type="text" placeholder="Receiver name" autocomplete="off">
+    <label class="fld-label" for="cg-receiver-phone">Receiver Phone</label>
+    <input id="cg-receiver-phone" class="field" type="tel" placeholder="0300-0000000" autocomplete="off">
+    <div class="row2">
+      <div>
+        <label class="fld-label" for="cg-from">From</label>
+        <select id="cg-from" class="field"></select>
+      </div>
+      <div>
+        <label class="fld-label" for="cg-to">To</label>
+        <select id="cg-to" class="field"></select>
+      </div>
+    </div>
+    <label class="fld-label" for="cg-goods">Goods Description</label>
+    <input id="cg-goods" class="field" type="text" placeholder="e.g. 2 cartons — spare parts" autocomplete="off">
+    <div class="row2">
+      <div>
+        <label class="fld-label" for="cg-weight">Weight (kg)</label>
+        <input id="cg-weight" class="field" type="number" inputmode="decimal" min="0" step="0.5" value="0">
+      </div>
+      <div>
+        <label class="fld-label" for="cg-charges">Charges (Rs)</label>
+        <input id="cg-charges" class="field" type="number" inputmode="numeric" min="0" step="1" value="0">
+      </div>
+    </div>
+    <label class="fld-label" for="cg-bus">Bus (departure)</label>
+    <select id="cg-bus" class="field"></select>
+    <label class="fld-label" for="cg-payment">Payment</label>
+    <select id="cg-payment" class="field">
+      <option>Cash</option>
+      <option>To Pay (at delivery)</option>
+    </select>
+    <p class="form-error" id="cargo-error" hidden></p>
+    <button class="btn-book" id="cargo-save-btn" style="width:100%">Book Cargo &amp; Print Bilty</button>
+  </div>
+  <div class="card">
+    <h2>Today's Cargo</h2>
+    <div id="cargo-list"></div>
+    <p class="empty" id="cargo-empty" hidden>No cargo booked today.</p>
+  </div>
+  <p class="note">Cargo hisab is separate &middot; Master sees all cargo &middot; 0321-5858582</p>
+</section>
+
+<!-- ===== BILTY (CARGO RECEIPT) ===== -->
+<section id="bilty-screen" hidden>
+  <button class="back-btn" id="bilty-back-btn">&larr; Back to cargo</button>
+  <div id="bilty-body"></div>
+  <button class="btn primary big full" id="bilty-print-btn">Print Bilty</button>
+  <button class="btn big full" id="bilty-share-btn">Share Bilty</button>
+</section>
+
+<!-- ===== RASTE SE SAWAARI (CLIENT) ===== -->
+<section id="raste-screen" hidden>
+  <button class="back-btn" id="raste-back-btn">&larr; Back</button>
+  <h2>Raste se Sawaari</h2>
+  <p class="hint">Roadside pickup — booked by driver / conductor into the same live seat map.</p>
+  <div class="card">
+    <label class="fld-label" for="rs-date">Date</label>
+    <input id="rs-date" class="field" type="date">
+    <label class="fld-label" for="rs-time">Departure</label>
+    <select id="rs-time" class="field"></select>
+    <label class="fld-label" for="rs-seat">Seat</label>
+    <select id="rs-seat" class="field"></select>
+    <label class="fld-label" for="rs-pickup">Pickup Point</label>
+    <input id="rs-pickup" class="field" type="text" placeholder="e.g. Bhera Interchange" autocomplete="off">
+    <label class="fld-label" for="rs-stop">Destination Stop</label>
+    <select id="rs-stop" class="field"></select>
+    <label class="fld-label" for="rs-name">Passenger Name</label>
+    <input id="rs-name" class="field" type="text" placeholder="Passenger name" autocomplete="off">
+    <label class="fld-label" for="rs-phone">Phone</label>
+    <input id="rs-phone" class="field" type="tel" placeholder="0300-0000000" autocomplete="off">
+    <label class="fld-label" for="rs-fare">Fare (Rs, custom)</label>
+    <input id="rs-fare" class="field" type="number" inputmode="numeric" min="0" step="1" value="0">
+    <p class="form-error" id="raste-error" hidden></p>
+    <button class="btn-book" id="raste-save-btn" style="width:100%">Book Raste se Sawaari</button>
+  </div>
+  <p class="note">Marked "Raste se" in hisab &middot; 0321-5858582</p>
+</section>
+
+<!-- ===== BOARDING / QR CHECK (CLIENT) ===== -->
+<section id="boarding-screen" hidden>
+  <button class="back-btn" id="boarding-back-btn">&larr; Back</button>
+  <h2>Boarding — QR Check</h2>
+  <p class="hint">Scan the passenger's QR, or type the booking reference. Works offline.</p>
+  <div class="card">
+    <label class="fld-label" for="bd-date">Bus Date</label>
+    <input id="bd-date" class="field" type="date">
+    <label class="fld-label" for="bd-time">Departure</label>
+    <select id="bd-time" class="field"></select>
+    <label class="fld-label" for="bd-route">Route</label>
+    <select id="bd-route" class="field">
+      <option>Karachi To Rawalpindi</option>
+      <option>Rawalpindi To Karachi</option>
+    </select>
+    <div id="bd-camera-wrap" hidden>
+      <video id="bd-video" playsinline style="width:100%;border-radius:10px;background:#000"></video>
+      <canvas id="bd-canvas" hidden></canvas>
+    </div>
+    <button class="btn primary big full" id="bd-scan-btn">Scan QR with Camera</button>
+    <label class="fld-label" for="bd-input">Booking reference / QR text</label>
+    <input id="bd-input" class="field" type="text" placeholder="AX... or paste QR text" autocomplete="off">
+    <button class="btn big full" id="bd-check-btn">Check Ticket</button>
+    <div id="bd-result"></div>
+  </div>
+  <div class="card">
+    <h2>Boarding List</h2>
+    <div id="bd-list"></div>
+  </div>
+  <p class="note">QR carries its date &amp; bus &middot; an old or wrong-bus QR is rejected &middot; 0321-5858582</p>
+</section>
+
+<!-- ===== ONLINE SETTINGS (BOTH) ===== -->
+<section id="online-screen" hidden>
+  <button class="back-btn" id="online-back-btn">&larr; Back</button>
+  <h2>Online Settings</h2>
+  <p class="hint">Pre-built in the app. Until the server address is entered and online is turned on, the app works fully OFFLINE. Going live needs NO new APK.</p>
+  <div class="card">
+    <label class="fld-label" for="on-url">Server address / DDNS name</label>
+    <input id="on-url" class="field" type="text" placeholder="e.g. http://adil-express.ddns.net:8787" autocomplete="off">
+    <label class="switch-row">
+      <span>Online (live sync)</span>
+      <input type="checkbox" id="on-toggle">
+    </label>
+    <p class="meta" id="on-status">Status: Offline (local bookings only)</p>
+    <p class="meta" id="on-last-sync"></p>
+    <div class="form-actions">
+      <button class="btn primary" id="on-save-btn">Save Settings</button>
+      <button class="btn" id="on-sync-btn">Sync Now</button>
+      <button class="btn" id="on-test-btn">Test Connection</button>
+    </div>
+  </div>
+  <div class="card">
+    <h3>How going live works</h3>
+    <p class="hint">1. Run the sync-server script (in the project) on the shop PC or a VPS.<br>2. Enter its address above (DDNS name if the IP can change).<br>3. Turn Online on. Bookings, cargo and addas sync both ways.<br>Bookings made offline sync automatically when the internet returns.</p>
+  </div>
+</section>
+
+<!-- ===== SMS OUTBOX (MASTER) ===== -->
+<section id="sms-screen" hidden>
+  <button class="back-btn" id="sms-back-btn">&larr; Back</button>
+  <h2>SMS Outbox</h2>
+  <p class="hint">Auto SMS from ONE master number 0321-5858582, sent by this Master app. Nobody has to tap Send.</p>
+  <div class="card">
+    <label class="fld-label" for="sms-channel">SMS Channel</label>
+    <select id="sms-channel" class="field">
+      <option value="sms">SMS (master number)</option>
+      <option value="off">Off — do not send</option>
+    </select>
+    <p class="meta" id="sms-status"></p>
+    <button class="btn primary big full" id="sms-send-btn">Send Queued SMS Now</button>
+  </div>
+  <div class="card">
+    <h2>Queue</h2>
+    <div id="sms-list"></div>
+    <p class="empty" id="sms-empty" hidden>No SMS queued.</p>
+  </div>
+</section>
+
+<!-- ===== BUS DELAY / CANCEL (MASTER) ===== -->
+<section id="busalert-screen" hidden>
+  <button class="back-btn" id="busalert-back-btn">&larr; Back</button>
+  <h2>Bus Delay / Cancel</h2>
+  <p class="hint">All passengers of the bus are informed by SMS with the reason.</p>
+  <div class="card">
+    <label class="fld-label" for="ba-date">Date</label>
+    <input id="ba-date" class="field" type="date">
+    <label class="fld-label" for="ba-time">Departure</label>
+    <select id="ba-time" class="field"></select>
+    <label class="fld-label" for="ba-kind">What happened</label>
+    <select id="ba-kind" class="field">
+      <option value="delay">Bus is LATE</option>
+      <option value="cancel">Bus is CANCELLED</option>
+    </select>
+    <label class="fld-label" for="ba-reason">Reason (sent to passengers)</label>
+    <input id="ba-reason" class="field" type="text" placeholder="e.g. Fog on motorway — new time 17:00" autocomplete="off">
+    <p class="form-error" id="busalert-error" hidden></p>
+    <button class="btn-book" id="busalert-save-btn" style="width:100%">Save &amp; SMS All Passengers</button>
+    <p class="hint">Cancelling a bus auto-cancels all its bookings and frees every seat.</p>
+  </div>
+  <div class="card">
+    <h2>Recent Alerts</h2>
+    <div id="busalert-list"></div>
+  </div>
+</section>
+
+<!-- ===== CLOSING EXCEL (BOTH) ===== -->
+<section id="closing-screen" hidden>
+  <button class="back-btn" id="closing-back-btn">&larr; Back</button>
+  <h2>Closing Excel</h2>
+  <div class="card" id="closing-export-card">
+    <h2>Export My Closing File</h2>
+    <p class="hint">Your own bookings + cargo for the chosen date, as an Excel (CSV) file for the owner.</p>
+    <label class="fld-label" for="cl-date">Date</label>
+    <input id="cl-date" class="field" type="date">
+    <button class="btn primary big full" id="cl-export-btn">Export Closing Excel</button>
+  </div>
+  <div class="card" id="closing-import-card" hidden>
+    <h2>Import Adda Files (Master)</h2>
+    <p class="hint">Upload all adda closing files — total hisab (in and out) appears below.</p>
+    <label class="fld-label" for="cl-file">Adda closing file(s)</label>
+    <input id="cl-file" class="field" type="file" accept=".csv,text/csv" multiple>
+    <button class="btn primary big full" id="cl-import-btn">Import Files</button>
+    <div id="cl-import-result"></div>
+  </div>
+  <div class="card">
+    <h2>Final Vouchers</h2>
+    <div id="cl-vouchers"></div>
+  </div>
+</section>
+
+<!-- ===== FINAL VOUCHER (MASTER) ===== -->
+<section id="voucher-screen" hidden>
+  <button class="back-btn" id="voucher-back-btn">&larr; Back to closing</button>
+  <div id="voucher-body"></div>
+  <button class="btn primary big full" id="voucher-print-btn">Print Voucher</button>
+  <button class="btn big full" id="voucher-share-btn">Share Voucher</button>
+</section>
+
+<!-- ===== DRIVER VOUCHER ===== -->
+<section id="dvoucher-screen" hidden>
+  <button class="back-btn" id="dvoucher-back-btn">&larr; Back</button>
+  <h2 class="no-print">Driver Voucher</h2>
+  <p class="hint no-print">Har adda ka apna voucher — us departure ki sirf us adda ki Confirmed bookings. Driver ko dene se pehle diesel, toll aur khana likh lein.</p>
+  <div class="card no-print">
+    <label class="fld-label" for="dv-date">Date</label>
+    <input id="dv-date" class="field" type="date">
+    <label class="fld-label" for="dv-time">Departure</label>
+    <select id="dv-time" class="field"></select>
+    <label class="fld-label" for="dv-route">Route</label>
+    <select id="dv-route" class="field"></select>
+    <div id="dvoucher-list"></div>
+  </div>
+  <div class="card no-print" id="dvoucher-expenses-card" hidden>
+    <h2>Mix Expenses</h2>
+    <p class="hint">Driver ko dene se pehle likh lein — ye post-commission amount se kat-ti hain.</p>
+    <label class="fld-label" for="dv-diesel">Diesel (Rs)</label>
+    <input id="dv-diesel" class="field" type="number" min="0" value="0">
+    <label class="fld-label" for="dv-toll">Toll (Rs)</label>
+    <input id="dv-toll" class="field" type="number" min="0" value="0">
+    <label class="fld-label" for="dv-khana">Khana (Rs)</label>
+    <input id="dv-khana" class="field" type="number" min="0" value="0">
+  </div>
+  <div id="dvoucher-body"></div>
+  <button class="btn primary big full" id="dvoucher-print-btn" hidden>Print Driver Voucher</button>
+  <button class="btn big full" id="dvoucher-share-btn" hidden>Share Driver Voucher</button>
+</section>
+
+<!-- ===== MY HISAB (CLIENT) ===== -->
+<section id="hisab-screen" hidden>
+  <button class="back-btn" id="hisab-back-btn">&larr; Back</button>
+  <h2>My Hisab</h2>
+  <p class="hint">Your adda only — no other adda's hisab is shown here.</p>
+  <div class="card">
+    <label class="fld-label" for="hs-date">Date</label>
+    <input id="hs-date" class="field" type="date">
+    <div id="hs-body"></div>
+  </div>
+</section>
+
+<!-- ===== ADDA PICK (CLIENT FIRST RUN) ===== -->
+<section id="addapick-screen" hidden>
+  <h2>Which adda is this phone?</h2>
+  <p class="hint">Pick your adda. Your bookings will carry your adda's name, booking number series and address. You can change it later in Settings (PIN needed).</p>
+  <div id="addapick-list"></div>
+</section>
+
+<!-- ===== MENU ===== -->
+<section id="menu-screen" hidden>
+  <h2>Menu</h2>
+  <div class="menu-list">
+    <button class="menu-row" data-menu="dashboard" data-mode="master">Master Dashboard <span class="menu-arrow">&rsaquo;</span></button>
+    <button class="menu-row" data-menu="home">New Booking <span class="menu-arrow">&rsaquo;</span></button>
+    <button class="menu-row" data-menu="raste" data-mode="client">Raste se Sawaari <span class="menu-arrow">&rsaquo;</span></button>
+    <button class="menu-row" data-menu="boarding" data-mode="client">Boarding — QR Check <span class="menu-arrow">&rsaquo;</span></button>
+    <button class="menu-row" data-menu="cargo">Cargo <span class="menu-arrow">&rsaquo;</span></button>
+    <button class="menu-row" data-menu="bookings">My Bookings <span class="menu-arrow">&rsaquo;</span></button>
+    <button class="menu-row" data-menu="fetch">Fetch Booking <span class="menu-arrow">&rsaquo;</span></button>
+    <button class="menu-row" data-menu="hisab" data-mode="client">My Hisab <span class="menu-arrow">&rsaquo;</span></button>
+    <button class="menu-row" data-menu="addas" data-mode="master">Addas <span class="menu-arrow">&rsaquo;</span></button>
+    <button class="menu-row" data-menu="loyalty" data-mode="master">Passenger Loyalty <span class="menu-arrow">&rsaquo;</span></button>
+    <button class="menu-row" data-menu="reports" data-mode="master">Reports <span class="menu-arrow">&rsaquo;</span></button>
+    <button class="menu-row" data-menu="busalert" data-mode="master">Bus Delay / Cancel <span class="menu-arrow">&rsaquo;</span></button>
+    <button class="menu-row" data-menu="sms" data-mode="master">SMS Outbox <span class="menu-arrow">&rsaquo;</span></button>
+    <button class="menu-row" data-menu="closing">Closing Excel <span class="menu-arrow">&rsaquo;</span></button>
+    <button class="menu-row" data-menu="dvoucher">Driver Voucher <span class="menu-arrow">&rsaquo;</span></button>
+    <button class="menu-row" data-menu="fare">Kiraya Change (Admin) <span class="menu-arrow">&rsaquo;</span></button>
+    <button class="menu-row" data-menu="online">Online Settings <span class="menu-arrow">&rsaquo;</span></button>
+    <button class="menu-row" data-menu="settings">Settings <span class="menu-arrow">&rsaquo;</span></button>
+    <button class="menu-row" data-menu="about">About <span class="menu-arrow">&rsaquo;</span></button>
+    <button class="menu-row" data-menu="logout" data-mode="client">Logout — Adda Badlein <span class="menu-arrow">&rsaquo;</span></button>
+    <button class="menu-row" data-menu="logout" data-mode="master">Logout <span class="menu-arrow">&rsaquo;</span></button>
+  </div>
+  <p class="hint">Local counter app &mdash; not connected to any live system. Bookings, seats and fares are stored on this phone only.</p>
+</section>
+
+<!-- ===== SETTINGS ===== -->
+<section id="settings-screen" hidden>
+  <button class="back-btn" id="settings-back-btn">&larr; Back</button>
+  <h2>Settings</h2>
+  <div class="card" id="change-pin-card">
+    <h3>Change PIN</h3>
+    <label class="fld-label" for="s-old-pin">Current PIN</label>
+    <input id="s-old-pin" class="pin-input" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••">
+    <label class="fld-label" for="s-new-pin">New PIN (4 digits)</label>
+    <input id="s-new-pin" class="pin-input" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••">
+    <label class="fld-label" for="s-new-pin2">Confirm new PIN</label>
+    <input id="s-new-pin2" class="pin-input" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••">
+    <p class="form-error" id="settings-error" hidden></p>
+    <button class="btn primary" id="change-pin-btn">Change PIN</button>
+  </div>
+  <div class="card" id="admin-pass-card" hidden>
+    <h3>Change Admin Password</h3>
+    <label class="fld-label" for="s-ad-old-pass">Current admin password</label>
+    <input id="s-ad-old-pass" class="pin-input" type="password" autocomplete="off" placeholder="••••••••">
+    <label class="fld-label" for="s-ad-new-pass">New admin password</label>
+    <input id="s-ad-new-pass" class="pin-input" type="password" autocomplete="off" placeholder="••••••••">
+    <label class="fld-label" for="s-ad-new-pass2">Confirm new admin password</label>
+    <input id="s-ad-new-pass2" class="pin-input" type="password" autocomplete="off" placeholder="••••••••">
+    <button class="btn primary" id="change-admin-pass-btn">Change Admin Password</button>
+  </div>
+  <div class="card" id="bio-setting-card" hidden>
+    <h3>Fingerprint / Face Unlock</h3>
+    <label class="switch-row">
+      <span>Open with fingerprint / face</span>
+      <input type="checkbox" id="bio-toggle">
+    </label>
+    <p class="hint">Fingerprint / face is checked by your phone's system. The app never stores your fingerprint or face.</p>
+  </div>
+  <div class="card" id="myadda-card" hidden>
+    <h3>My Adda (this phone)</h3>
+    <label class="fld-label" for="s-myadda">Adda</label>
+    <select id="s-myadda" class="field"></select>
+    <button class="btn primary" id="s-myadda-save-btn">Save My Adda</button>
+  </div>
+  <div class="card" id="refund-card" hidden>
+    <h3>Cancellation Refund (Master)</h3>
+    <label class="fld-label" for="s-refund-hours">Full refund if cancelled this many hours before departure</label>
+    <input id="s-refund-hours" class="field" type="number" inputmode="numeric" min="0" step="1">
+    <label class="fld-label" for="s-refund-pct">Refund % if cancelled later</label>
+    <input id="s-refund-pct" class="field" type="number" inputmode="numeric" min="0" max="100" step="1">
+    <button class="btn primary" id="s-refund-save-btn">Save Refund Settings</button>
+  </div>
+  <div class="card">
+    <h3>Record</h3>
+    <p class="hint" id="settings-info"></p>
+    <p class="hint" id="settings-encryption"></p>
+    <p class="hint">Bookings and fares are saved on this phone only.</p>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about-screen" hidden>
+  <button class="back-btn" id="about-back-btn">&larr; Back to Menu</button>
+  <h2>About</h2>
+  <div class="card">
+    <h3>Adil Express</h3>
+    <p class="hint">Version 2.0.9 &middot; Counter e-ticketing</p>
+    <p class="hint">Made by INTECH SOLUTIONS &middot; <a href="tel:03331975504">03331975504</a> &middot; <a href="https://wa.me/923331975504">WhatsApp</a></p>
+    <p class="hint">Local counter app &mdash; not connected to any live system. No live seat availability, no real payments; counter sales are cash by default.</p>
+  </div>
+  <div class="card">
+    <h3>Monthly Registration</h3>
+    <p class="hint" id="about-expiry-line"></p>
+    <p class="hint">Phone ID: <b id="about-phone-id"></b></p>
+    <button class="btn small" id="about-copy-id-btn">Copy Phone ID</button>
+    <p class="hint" id="about-id-note" hidden></p>
+    <label class="fld-label" for="about-key">New Registration key</label>
+    <input id="about-key" class="pin-input" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX">
+    <p class="pin-error" id="about-error" hidden></p>
+    <div class="form-actions">
+      <button class="btn primary" id="about-activate-btn">Activate</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BOTTOM NAV (rendered per app mode by app.js) ===== -->
+<nav class="bottom-nav" id="bottom-nav" aria-label="Sections"></nav>
+</div>
+
+<!-- confirm modal -->
+<div class="modal-backdrop" id="modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true">
+    <p id="modal-text"></p>
+    <input id="modal-input" type="text" autocomplete="off" hidden>
+    <div class="modal-actions" id="modal-actions"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="app-mode.js"></script>
+<script src="qrcode.js"></script>
+<script src="jsQR.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Fares — Adil Express</title>
+<link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="AE"><span>Adil Express<small>LUXURY BUS SERVICE</small></span></a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/booking">Book Ticket</a>
+      <a href="/fares" class="active">Fares</a>
+      <a href="/cargo">Cargo</a>
+      <a href="/contact">Contact</a>
+      <a href="/track">Track Ticket</a>
+    </nav>
+    <div class="hbtns">
+      <a class="btn" href="/booking">Book Ticket</a>
+      <a class="btn ghost" href="/client">Terminal Login</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <h1>Our Fares</h1>
+  <p class="sub">Karachi to Rawalpindi and Rawalpindi to Karachi. Fares are in Pakistani Rupees.</p>
+  <div class="note">Fares marked <b>provisional</b> are not yet confirmed by the counter — please confirm them at the terminal before relying on them. Return fares are provisional until the owner confirms them.</div>
+  <div class="tabs">
+    <button id="tab-fwd" class="sel" onclick="showTab('fwd')">Karachi to Rawalpindi</button>
+    <button id="tab-ret" onclick="showTab('ret')">Rawalpindi to Karachi</button>
+  </div>
+  <div class="card" id="card-fwd">
+<table id="tbl-fwd"><thead><tr><th>Stop</th><th>Luxury 49</th><th>Sleeper</th><th>Business Class</th></tr></thead><tbody>
+<tr><td>Chakwal</td><td>Rs 6,500</td><td>Rs 8,500</td><td>Rs 14,000 <span class="tag">provisional</span></td></tr>
+<tr><td>Balkasar</td><td>Rs 6,500 <span class="tag">provisional</span></td><td>Rs 8,500 <span class="tag">provisional</span></td><td>Rs 14,000 <span class="tag">provisional</span></td></tr>
+<tr><td>Talagang</td><td>Rs 6,500 <span class="tag">provisional</span></td><td>Rs 8,500 <span class="tag">provisional</span></td><td>Rs 14,000 <span class="tag">provisional</span></td></tr>
+<tr><td>Kalarkahar</td><td>Rs 6,500 <span class="tag">provisional</span></td><td>Rs 8,500 <span class="tag">provisional</span></td><td>Rs 14,000 <span class="tag">provisional</span></td></tr>
+<tr><td>Bhera</td><td>Rs 6,500 <span class="tag">provisional</span></td><td>Rs 8,500 <span class="tag">provisional</span></td><td>Rs 14,000 <span class="tag">provisional</span></td></tr>
+<tr><td>Salam</td><td>Rs 6,500 <span class="tag">provisional</span></td><td>Rs 8,500 <span class="tag">provisional</span></td><td>Rs 14,000 <span class="tag">provisional</span></td></tr>
+<tr><td>Faisalabad</td><td>Rs 6,500 <span class="tag">provisional</span></td><td>Rs 8,500</td><td>Rs 14,000 <span class="tag">provisional</span></td></tr>
+<tr><td>Shorkot</td><td>Rs 6,500 <span class="tag">provisional</span></td><td>Rs 8,500 <span class="tag">provisional</span></td><td>Rs 14,000 <span class="tag">provisional</span></td></tr>
+<tr><td>Multan</td><td>Rs 7,000</td><td>Rs 8,500</td><td>Rs 14,000 <span class="tag">provisional</span></td></tr>
+<tr><td>Rawalpindi (Main)</td><td>Rs 7,000</td><td>Rs 14,000</td><td>Rs 14,000</td></tr>
+<tr><td>Pindi Gheb</td><td>Rs 6,500 <span class="tag">provisional</span></td><td>Rs 8,500 <span class="tag">provisional</span></td><td>Rs 14,000 <span class="tag">provisional</span></td></tr>
+<tr><td>Mianwali</td><td>Rs 6,500 <span class="tag">provisional</span></td><td>Rs 8,500 <span class="tag">provisional</span></td><td>Rs 14,000 <span class="tag">provisional</span></td></tr>
+<tr><td>Khanewal</td><td>Rs 6,500 <span class="tag">provisional</span></td><td>Rs 8,500 <span class="tag">provisional</span></td><td>Rs 14,000 <span class="tag">provisional</span></td></tr>
+<tr><td>Abdul Hakeem</td><td>Rs 6,500 <span class="tag">provisional</span></td><td>Rs 8,500 <span class="tag">provisional</span></td><td>Rs 14,000 <span class="tag">provisional</span></td></tr>
+<tr><td>Toba</td><td>Rs 6,500 <span class="tag">provisional</span></td><td>Rs 8,500 <span class="tag">provisional</span></td><td>Rs 14,000 <span class="tag">provisional</span></td></tr>
+<tr><td>Gojra</td><td>Rs 6,500 <span class="tag">provisional</span></td><td>Rs 8,500 <span class="tag">provisional</span></td><td>Rs 14,000 <span class="tag">provisional</span></td></tr>
+<tr><td>Sialmor</td><td>Rs 6,500 <span class="tag">provisional</span></td><td>Rs 8,500 <span class="tag">provisional</span></td><td>Rs 14,000 <span class="tag">provisional</span></td></tr>
+<tr><td>Lillah inter change</td><td>Rs 6,500 <span class="tag">provisional</span></td><td>Rs 8,500 <span class="tag">provisional</span></td><td>Rs 14,000 <span class="tag">provisional</span></td></tr>
+<tr><td>Chakri interchange</td><td>Rs 6,500 <span class="tag">provisional</span></td><td>Rs 8,500 <span class="tag">provisional</span></td><td>Rs 14,000 <span class="tag">provisional</span></td></tr>
+<tr><td>Pindi Bhattian</td><td>Rs 6,500 <span class="tag">provisional</span></td><td>Rs 8,500 <span class="tag">provisional</span></td><td>Rs 14,000 <span class="tag">provisional</span></td></tr>
+</tbody></table>
+  </div>
+  <div class="card" id="card-ret" style="display:none">
+<table id="tbl-ret"><thead><tr><th>Stop</th><th>Luxury 49</th><th>Sleeper</th><th>Business Class</th></tr></thead><tbody>
+<tr><td>Pindi Bhattian</td><td>Rs 6,500 <span class="tag">provisional</span></td><td>Rs 8,500 <span class="tag">provisional</span></td><td>Rs 14,000 <span class="tag">provisional</span></td></tr>
+<tr><td>Chakri interchange</td><td>Rs 6,500 <span class="tag">provisional</span></td><td>Rs 8,500 <span class="tag">provisional</span></td><td>Rs 14,000 <span class="tag">provisional</span></td></tr>
+<tr><td>Lillah inter change</td><td>Rs 6,500 <span class="tag">provisional</span></td><td>Rs 8,500 <span class="tag">provisional</span></td><td>Rs 14,000 <span class="tag">provisional</span></td></tr>
+<tr><td>Sialmor</td><td>Rs 6,500 <span class="tag">provisional</span></td><td>Rs 8,500 <span class="tag">provisional</span></td><td>Rs 14,000 <span class="tag">provisional</span></td></tr>
+<tr><td>Gojra</td><td>Rs 6,500 <span class="tag">provisional</span></td><td>Rs 8,500 <span class="tag">provisional</span></td><td>Rs 14,000 <span class="tag">provisional</span></td></tr>
+<tr><td>Toba</td><td>Rs 6,500 <span class="tag">provisional</span></td><td>Rs 8,500 <span class="tag">provisional</span></td><td>Rs 14,000 <span class="tag">provisional</span></td></tr>
+<tr><td>Abdul Hakeem</td><td>Rs 6,500 <span class="tag">provisional</span></td><td>Rs 8,500 <span class="tag">provisional</span></td><td>Rs 14,000 <span class="tag">provisional</span></td></tr>
+<tr><td>Khanewal</td><td>Rs 6,500 <span class="tag">provisional</span></td><td>Rs 8,500 <span class="tag">provisional</span></td><td>Rs 14,000 <span class="tag">provisional</span></td></tr>
+<tr><td>Mianwali</td><td>Rs 6,500 <span class="tag">provisional</span></td><td>Rs 8,500 <span class="tag">provisional</span></td><td>Rs 14,000 <span class="tag">provisional</span></td></tr>
+<tr><td>Pindi Gheb</td><td>Rs 6,500 <span class="tag">provisional</span></td><td>Rs 8,500 <span class="tag">provisional</span></td><td>Rs 14,000 <span class="tag">provisional</span></td></tr>
+<tr><td>Multan</td><td>Rs 6,500 <span class="tag">provisional</span></td><td>Rs 8,500 <span class="tag">provisional</span></td><td>Rs 14,000 <span class="tag">provisional</span></td></tr>
+<tr><td>Shorkot</td><td>Rs 6,500 <span class="tag">provisional</span></td><td>Rs 8,500 <span class="tag">provisional</span></td><td>Rs 14,000 <span class="tag">provisional</span></td></tr>
+<tr><td>Faisalabad</td><td>Rs 6,500 <span class="tag">provisional</span></td><td>Rs 8,500 <span class="tag">provisional</span></td><td>Rs 14,000 <span class="tag">provisional</span></td></tr>
+<tr><td>Salam</td><td>Rs 6,500 <span class="tag">provisional</span></td><td>Rs 8,500 <span class="tag">provisional</span></td><td>Rs 14,000 <span class="tag">provisional</span></td></tr>
+<tr><td>Bhera</td><td>Rs 6,500 <span class="tag">provisional</span></td><td>Rs 8,500 <span class="tag">provisional</span></td><td>Rs 14,000 <span class="tag">provisional</span></td></tr>
+<tr><td>Kalarkahar</td><td>Rs 6,500 <span class="tag">provisional</span></td><td>Rs 8,500 <span class="tag">provisional</span></td><td>Rs 14,000 <span class="tag">provisional</span></td></tr>
+<tr><td>Talagang</td><td>Rs 6,500 <span class="tag">provisional</span></td><td>Rs 8,500 <span class="tag">provisional</span></td><td>Rs 14,000 <span class="tag">provisional</span></td></tr>
+<tr><td>Balkasar</td><td>Rs 6,500 <span class="tag">provisional</span></td><td>Rs 8,500 <span class="tag">provisional</span></td><td>Rs 14,000 <span class="tag">provisional</span></td></tr>
+<tr><td>Chakwal</td><td>Rs 6,500 <span class="tag">provisional</span></td><td>Rs 8,500 <span class="tag">provisional</span></td><td>Rs 14,000 <span class="tag">provisional</span></td></tr>
+<tr><td>Karachi</td><td>Rs 7,000 <span class="tag">provisional</span></td><td>Rs 14,000 <span class="tag">provisional</span></td><td>Rs 14,000 <span class="tag">provisional</span></td></tr>
+</tbody></table>
+  </div>
+</div>
+
+<footer>
+  <div class="fwrap">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="AE"><span>Adil Express</span></a>
+    <span>Karachi &middot; Talagang &middot; Chakwal &middot; Rawalpindi</span>
+    <span class="helpline">24/7 Helpline<br><b>0321-5858582</b></span>
+  </div>
+  <div class="copy">&copy; 2026 Adil Express. All rights reserved.</div>
+</footer>
+<script>
+function showTab(which) {
+  document.getElementById('card-fwd').style.display = which === 'fwd' ? 'block' : 'none';
+  document.getElementById('card-ret').style.display = which === 'ret' ? 'block' : 'none';
+  document.getElementById('tab-fwd').className = which === 'fwd' ? 'sel' : '';
+  document.getElementById('tab-ret').className = which === 'ret' ? 'sel' : '';
+}
+</script>
+</body>
+</html>

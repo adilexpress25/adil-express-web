@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Us — Adil Express</title>
+<link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="AE"><span>Adil Express<small>LUXURY BUS SERVICE</small></span></a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/booking">Book Ticket</a>
+      <a href="/fares">Fares</a>
+      <a href="/cargo">Cargo</a>
+      <a href="/contact" class="active">Contact</a>
+      <a href="/track">Track Ticket</a>
+    </nav>
+    <div class="hbtns">
+      <a class="btn" href="/booking">Book Ticket</a>
+      <a class="btn ghost" href="/client">Terminal Login</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <h1>Contact Us</h1>
+  <p class="sub">Our terminals and helpline.</p>
+
+  <div class="terms">
+    <div class="term"><h3>Karachi</h3><p class="muted">Sohrab Goth</p><p style="display:flex;justify-content:center;align-items:center;gap:10px;margin:8px 0"><span class="ph" style="margin:0">03001530095</span><a class="btn" href="tel:03001530095">Call</a></p><p style="display:flex;justify-content:center;align-items:center;gap:10px;margin:8px 0"><span class="ph" style="margin:0">03001560095</span><a class="btn" href="tel:03001560095">Call</a></p></div>
+    <div class="term"><h3>Talagang</h3><p class="muted">Main Terminal</p><p style="display:flex;justify-content:center;align-items:center;gap:10px;margin:8px 0"><span class="ph" style="margin:0">03342744427</span><a class="btn" href="tel:03342744427">Call</a></p><p style="display:flex;justify-content:center;align-items:center;gap:10px;margin:8px 0"><span class="ph" style="margin:0">03008283095</span><a class="btn" href="tel:03008283095">Call</a></p></div>
+    <div class="term"><h3>Chakwal</h3><p class="muted">Main Terminal</p><div class="ph">03001510095</div><a class="btn" href="tel:03001510095">Call</a></div>
+    <div class="term"><h3>Rawalpindi</h3><p class="muted">Main Terminal</p><div class="ph">03001520095</div><a class="btn" href="tel:03001520095">Call</a></div>
+  </div>
+
+  <div class="banner">
+    24/7 Helpline<br><b>0321-5858582</b>
+    <p style="margin-top:6px;color:#c9d6e8">Available all day, every day for bookings, cargo and support.</p>
+  </div>
+
+  <div class="card">
+    <h2>Get in Touch</h2>
+    <div class="grid3">
+      <div>
+        <label for="ct-name">Your name</label>
+        <input type="text" id="ct-name" placeholder="Enter your full name">
+      </div>
+      <div>
+        <label for="ct-phone">Phone number</label>
+        <input type="tel" id="ct-phone" placeholder="03XX-XXXXXXX">
+      </div>
+      <div>
+        <label for="ct-msg">Message</label>
+        <input type="text" id="ct-msg" placeholder="How can we help you?">
+      </div>
+    </div>
+    <p style="margin-top:18px"><button class="btn big" id="ct-send">Send Message on WhatsApp</button></p>
+    <p class="muted">Your message opens in WhatsApp to our helpline number 0321-5858582.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="fwrap">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="AE"><span>Adil Express</span></a>
+    <span>Karachi &middot; Talagang &middot; Chakwal &middot; Rawalpindi</span>
+    <span class="helpline">24/7 Helpline<br><b>0321-5858582</b></span>
+  </div>
+  <div class="copy">&copy; 2026 Adil Express. All rights reserved.</div>
+</footer>
+<script>
+document.getElementById('ct-send').onclick = function () {
+  var name = document.getElementById('ct-name').value.trim();
+  var phone = document.getElementById('ct-phone').value.trim();
+  var msg = document.getElementById('ct-msg').value.trim();
+  var text = 'Assalam-o-Alaikum, Adil Express. ' +
+    (name ? 'Mera naam ' + name + ' hai. ' : '') +
+    (phone ? 'Mera number ' + phone + ' hai. ' : '') +
+    (msg || 'Mujhe maloomat chahiye.');
+  window.open('https://wa.me/923215858582?text=' + encodeURIComponent(text), '_blank');
+};
+</script>
+</body>
+</html>

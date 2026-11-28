@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cargo Service — Adil Express</title>
+<link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="AE"><span>Adil Express<small>LUXURY BUS SERVICE</small></span></a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/booking">Book Ticket</a>
+      <a href="/fares">Fares</a>
+      <a href="/cargo" class="active">Cargo</a>
+      <a href="/contact">Contact</a>
+      <a href="/track">Track Ticket</a>
+    </nav>
+    <div class="hbtns">
+      <a class="btn" href="/booking">Book Ticket</a>
+      <a class="btn ghost" href="/client">Terminal Login</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <h1>Cargo Service</h1>
+  <p class="sub">Safe and reliable parcel delivery between Karachi and Rawalpindi.</p>
+  <div id="msg"></div>
+
+  <div class="grid2" style="grid-template-columns: 1fr">
+    <div class="card">
+      <h2>Track Your Parcel</h2>
+      <label for="cg-track">Bilty number</label>
+      <input type="text" id="cg-track" placeholder="e.g. AXC-0001">
+      <p style="margin-top:14px"><button class="btn" id="cg-track-btn">Track</button></p>
+      <div id="cg-result" style="margin-top:14px"></div>
+      <p class="muted" style="margin-top:14px">Cargo booking is done at the counter only. Visit any terminal or call the helpline 0321-5858582 to book your parcel.</p>
+    </div>
+  </div>
+
+  <div class="services" style="grid-template-columns: repeat(3, 1fr)">
+    <div class="svc"><div class="ic">&#128336;</div><h3>Same Day Dispatch</h3><p>Book before 4pm for same-day dispatch.</p></div>
+    <div class="svc"><div class="ic">&#128737;</div><h3>Safe Handling</h3><p>Secure packaging and careful handling.</p></div>
+    <div class="svc"><div class="ic">&#128205;</div><h3>Delivery on Arrival</h3><p>Delivered when the bus reaches its destination.</p></div>
+  </div>
+</div>
+
+<footer>
+  <div class="fwrap">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="AE"><span>Adil Express</span></a>
+    <span>Karachi &middot; Talagang &middot; Chakwal &middot; Rawalpindi</span>
+    <span class="helpline">24/7 Helpline<br><b>0321-5858582</b></span>
+  </div>
+  <div class="copy">&copy; 2026 Adil Express. All rights reserved.</div>
+</footer>
+<script src="/assets/cargo.js"></script>
+</body>
+</html>

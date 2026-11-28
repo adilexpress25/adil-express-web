@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book Your Seat — Adil Express</title>
+<link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="AE"><span>Adil Express<small>LUXURY BUS SERVICE</small></span></a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/booking" class="active">Book Ticket</a>
+      <a href="/fares">Fares</a>
+      <a href="/cargo">Cargo</a>
+      <a href="/contact">Contact</a>
+      <a href="/track">Track Ticket</a>
+    </nav>
+    <div class="hbtns">
+      <a class="btn" href="/booking">Book Ticket</a>
+      <a class="btn ghost" href="/client">Terminal Login</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <h1>Book Your Seat</h1>
+  <p class="sub">Reserve your seat on Adil Express luxury coaches — safe, comfortable and on-time service across Pakistan.</p>
+
+  <div id="msg"></div>
+
+  <div class="card" id="form-card">
+    <h2>Trip Details</h2>
+    <div class="grid2">
+      <div>
+        <label for="bk-route">Route</label>
+        <select id="bk-route">
+          <option value="Karachi To Rawalpindi">Karachi To Rawalpindi</option>
+          <option value="Rawalpindi To Karachi">Rawalpindi To Karachi</option>
+        </select>
+      </div>
+      <div>
+        <label for="bk-stop">Your stop (destination)</label>
+        <select id="bk-stop"></select>
+      </div>
+      <div>
+        <label for="bk-date">Date</label>
+        <input type="date" id="bk-date">
+      </div>
+      <div>
+        <label>Departure time</label>
+        <div class="seg" id="bk-times"></div>
+      </div>
+    </div>
+
+    <h3>Select Your Seat</h3>
+    <p class="muted" id="seat-hint">Choose a departure time to see the seat map.</p>
+    <div id="seatmap" class="seatmap"></div>
+    <div class="legend" id="seat-legend" style="display:none">
+      <span><i style="background:#dcfce7;border:1px solid #22a355"></i>Available online</span>
+      <span><i style="background:#f5b441"></i>Your selection</span>
+      <span><i style="background:#e2e8f0"></i>Booked</span>
+      <span><i style="background:#e0e7ff"></i>Counter only</span>
+    </div>
+
+    <h3>Fare Summary</h3>
+    <div id="fare-box" class="muted">Select a seat to see your fare.</div>
+
+    <h3>Passenger Details</h3>
+    <div class="grid2">
+      <div>
+        <label for="bk-name">Passenger name</label>
+        <input type="text" id="bk-name" placeholder="e.g. Ali Khan" autocomplete="name">
+      </div>
+      <div>
+        <label for="bk-phone">Phone number</label>
+        <input type="tel" id="bk-phone" placeholder="03XX-XXXXXXX" autocomplete="tel">
+      </div>
+    </div>
+    <p style="margin-top:18px">
+      <button class="btn big" id="bk-confirm" disabled>Confirm Booking</button>
+    </p>
+    <p class="muted">Your booking is saved as <b>Reserved</b>. Pay at the counter and show your booking reference — the ticket is issued on the spot. Online payment is coming soon.</p>
+  </div>
+
+  <div class="card" id="done-card" style="display:none">
+    <h2>Booking Confirmed</h2>
+    <div class="ticket">
+      <div>Booking reference</div>
+      <div class="ref" id="done-ref"></div>
+      <div class="kv" id="done-kv"></div>
+    </div>
+    <p style="margin-top:16px">Show this reference at the counter to pay and collect your ticket. You can also check it any time on the <a href="/track" style="color:#0b7a3d;font-weight:700">Track Ticket</a> page.</p>
+    <p><button class="btn" id="done-again">Book Another Seat</button></p>
+  </div>
+</div>
+
+<footer>
+  <div class="fwrap">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="AE"><span>Adil Express</span></a>
+    <span>Karachi &middot; Talagang &middot; Chakwal &middot; Rawalpindi</span>
+    <span class="helpline">24/7 Helpline<br><b>0321-5858582</b></span>
+  </div>
+  <div class="copy">&copy; 2026 Adil Express. All rights reserved.</div>
+</footer>
+<script src="/assets/booking.js"></script>
+</body>
+</html>

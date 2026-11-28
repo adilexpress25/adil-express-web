@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track Ticket — Adil Express</title>
+<link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="AE"><span>Adil Express<small>LUXURY BUS SERVICE</small></span></a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/booking">Book Ticket</a>
+      <a href="/fares">Fares</a>
+      <a href="/cargo">Cargo</a>
+      <a href="/contact">Contact</a>
+      <a href="/track" class="active">Track Ticket</a>
+    </nav>
+    <div class="hbtns">
+      <a class="btn" href="/booking">Book Ticket</a>
+      <a class="btn ghost" href="/client">Terminal Login</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <h1>Track Your Ticket</h1>
+  <p class="sub">Enter your booking reference, name or mobile number to see your ticket details.</p>
+
+  <div class="card">
+    <label for="tr-ref">Booking reference, name or mobile number</label>
+    <input type="text" id="tr-ref" placeholder="e.g. AX-20261127-K7Q2, Ahmed Khan or 0300-1234567">
+    <p style="margin-top:14px"><button class="btn big" id="tr-btn">Track Ticket</button></p>
+    <div id="tr-result" style="margin-top:18px"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="fwrap">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="AE"><span>Adil Express</span></a>
+    <span>Karachi &middot; Talagang &middot; Chakwal &middot; Rawalpindi</span>
+    <span class="helpline">24/7 Helpline<br><b>0321-5858582</b></span>
+  </div>
+  <div class="copy">&copy; 2026 Adil Express. All rights reserved.</div>
+</footer>
+<script src="/assets/track.js"></script>
+</body>
+</html>
